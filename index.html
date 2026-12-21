@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Timber to the Bay '27 (v7)</title>
+<title>The Long Ride to the Bay 2027</title>
 <meta name="claude:search" content="A five-day mountain bike trip plan that opens with an illustrated sunset hill scene and animated riders, where small riders roll along a dashed trail past each stop at sunset. Below it are the riders, a day-by-day timeline chart, the cars and bikes, the places to stay, the rides and a list of things still to confirm. Forest-green ground with orange trail-marker accents, like a trail map key.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
 h2{font-size:32px;margin-bottom:14px}
 section{max-width:1240px;margin:0 auto;padding:40px 20px}
 .scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -37,7 +37,7 @@ header p{color:#c6d4c9;margin:8px 0 0;max-width:68ch}
 </style>
 <header>
 <div class="top">
-<h1>Timber to the <em>Bay</em> '27</h1>
+<h1>The Long Ride to the <em>Bay</em> <em>2027</em></h1>
 <p>2 to 7 January 2027. Seven riders take on the Timber Trail with a two car shuffle, then Ravi and Avi carry on to Rotorua, Taupō and Hawke's Bay before heading home to Wellington.</p>
 </div>
 <div class="scene">
@@ -157,9 +157,9 @@ document.getElementById('ttl').innerHTML=`<rect x="${mid.x-112}" y="${mid.y+30}"
 const pack=[["#ffffff",0],["#ffffff",1],["#ffffff",2],["#ffffff",3],["#ffffff",4],["#ff6a13",5],["#ffb37f",6]];
 let h='';
 pack.forEach(([c,i])=>{const crew=i<5,b=(i*.32).toFixed(2);
-h+=`<g style="color:${c}"${crew?' opacity="0"':''}><use href="#bike" transform="scale(1.7)"/><animateMotion dur="${dur}s" begin="${b}s" repeatCount="indefinite" rotate="auto" keyPoints="${t0};${t1};${crew?t1:1}" keyTimes="0;.5;1" calcMode="linear"><mpath href="#trail"/></animateMotion>${crew?`<animate attributeName="opacity" dur="${dur}s" begin="${b}s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.5;.56;1"/>`:''}</g>`});
+h+=`<g style="color:${c}"${crew?' opacity="0"':''}><use href="#bike" transform="scale(1.7)"/><animateMotion dur="${dur}s" begin="-${b}s" repeatCount="indefinite" rotate="auto" keyPoints="${t0};${t1};${crew?t1:1}" keyTimes="0;.5;1" calcMode="linear"><mpath href="#trail"/></animateMotion>${crew?`<animate attributeName="opacity" dur="${dur}s" begin="-${b}s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.5;.56;1"/>`:''}</g>`});
 document.getElementById('riders').innerHTML=h;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)svg.pauseAnimations();
+svg.unpauseAnimations();
 
 const S=5,N=17;
 const days=[
